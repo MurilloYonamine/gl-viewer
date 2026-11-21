@@ -3,7 +3,6 @@
 #include "mesh.h"
 
 #include <glm/glm.hpp>
-#include <glm/gtc/matrix_transform.hpp>
 
 Viewer::Viewer() : m_Window(800, 600, "GL Viewer"),
                    m_Editor(m_Window),
@@ -12,7 +11,7 @@ Viewer::Viewer() : m_Window(800, 600, "GL Viewer"),
 
 void Viewer::Update()
 {
-    float lastFrame = static_cast<float>(glfwGetTime());
+    double lastFrame = m_Window.GetTime();
 
     /* Loop until the user closes the window */
     while (m_Window.IsOpen())
@@ -21,8 +20,8 @@ void Viewer::Update()
         m_Window.ProcessEvents();
         m_Window.Update();
 
-        const float currentFrame = static_cast<float>(glfwGetTime());
-        const float deltaTime = currentFrame - lastFrame;
+        const double currentFrame = m_Window.GetTime();
+        const float deltaTime = static_cast<float>(currentFrame - lastFrame);
         lastFrame = currentFrame;
 
         m_Transform.Update(deltaTime);
@@ -39,12 +38,11 @@ void Viewer::Update()
 
 void Viewer::RenderScene()
 {
-    glm::mat4 model = m_Transform.GetMatrix();
+    glm::mat4 model = m_Transform.GetModelMatrix();
     glm::mat4 view = m_Camera.GetView();
     glm::vec3 cameraPos = m_Camera.GetPosition();
     glm::mat4 projection = m_Camera.GetProjection(m_Window.GetAspectRatio());
 
-    // Scene
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
     m_Shader.Bind();
