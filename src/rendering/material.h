@@ -9,7 +9,7 @@ struct Material
     glm::vec3 baseColor{1.0f, 1.0f, 1.0f};
     glm::vec3 ambient{1.0};
     glm::vec3 diffuse{1.0};
-    glm::vec3 specular{0.0, 1.0f, 0.0f};
+    glm::vec3 specular{1.0f};
     float shininess = 32.0f;
 
     Texture *texture = nullptr;

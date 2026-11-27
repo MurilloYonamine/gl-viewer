@@ -98,7 +98,6 @@ void Viewer::RenderScene()
     m_Shader.SetUniform("u_LightDirection", m_Lighting.direction);
     m_Shader.SetUniform("u_AmbientStrength", m_Lighting.ambientStrength);
     m_Shader.SetUniform("u_SpecularStrength", m_Lighting.specularStrength);
-    m_Shader.SetUniform("u_ShininessStrength", m_Lighting.shininessStrength);
 
     m_Shader.SetUniform("u_Material.baseColor", m_Material.baseColor);
     m_Shader.SetUniform("u_Material.ambient", m_Material.ambient);
@@ -137,12 +136,12 @@ void Viewer::RenderScene()
     if (m_Material.texture)
     {
         glActiveTexture(GL_TEXTURE0);
-        m_Material.texture->Bind();
+        m_Material.texture->Unbind();
     }
 
     if (m_Material.specularMap)
     {
         glActiveTexture(GL_TEXTURE1);
-        m_Material.specularMap->Bind();
+        m_Material.specularMap->Unbind();
     }
 }
