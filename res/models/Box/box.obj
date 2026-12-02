@@ -1,6 +1,3 @@
-# Textured cube for GL Viewer / LearnOpenGL
-
-# Each face has full [0,1] UV range
 o TexturedCube
 s off
 

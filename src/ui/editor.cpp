@@ -201,5 +201,5 @@ void Editor::DrawMaterialSection(Material &material)
     ImGui::ColorEdit3("Ambient", glm::value_ptr(material.ambient), ImGuiColorEditFlags_Float);
     ImGui::ColorEdit3("Diffuse", glm::value_ptr(material.diffuse), ImGuiColorEditFlags_Float);
     ImGui::ColorEdit3("Specular", glm::value_ptr(material.specular), ImGuiColorEditFlags_Float);
-    ImGui::SliderFloat("Shininess", &material.shininess, 1.0f, 256.0f);
+    ImGui::SliderFloat("Shininess", &material.shininess, 0.0f, 32.0f);
 }
