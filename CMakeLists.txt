@@ -58,7 +58,7 @@ FetchContent_Declare(
 FetchContent_Declare(
     stb
     GIT_REPOSITORY https://github.com/nothings/stb.git
-    GIT_TAG master
+    GIT_TAG 6b5799bae8a1fe3792691ef4b72ae26434c3e799
 )
 
 FetchContent_MakeAvailable(glfw glew glm assimp imgui imgui_file_dialog stb)
