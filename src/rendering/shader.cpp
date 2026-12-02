@@ -139,6 +139,7 @@ GLuint Shader::CompileShader(GLenum type, const char *source)
         GLchar message[1024];
 
         glGetShaderInfoLog(shader, 1024, &logLength, message);
+        glDeleteShader(shader);
 
         throw std::runtime_error(std::string("Shader compilation failed: ") + message);
     }
@@ -161,7 +162,9 @@ GLuint Shader::CreateShaderProgram(GLuint vertexShader, GLuint fragmentShader)
     {
         GLsizei logLength;
         GLchar message[1024];
+
         glGetProgramInfoLog(shaderProgram, 1024, &logLength, message);
+        glDeleteProgram(shaderProgram);
 
         throw std::runtime_error(std::string("Shader program linking failed: ") + message);
     }
