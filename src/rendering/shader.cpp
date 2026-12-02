@@ -8,7 +8,6 @@
 
 #include <glm/gtc/type_ptr.hpp>
 
-
 Shader::Shader(const std::string &filepath)
 {
     std::ifstream stream(filepath);
@@ -27,6 +26,11 @@ Shader::Shader(const std::string &filepath)
 
     size_t vertexStart = vertexPosition + std::string("#shader vertex").size();
     size_t fragmentStart = fragmentPosition + std::string("#shader fragment").size();
+
+    if (vertexPosition == std::string::npos || fragmentPosition == std::string::npos || vertexPosition >= fragmentPosition)
+    {
+        throw std::runtime_error("Invalid shader file: " + filepath);
+    }
 
     std::string vertexSource = source.substr(vertexStart, fragmentPosition - vertexStart);
     std::string fragmentSource = source.substr(fragmentStart);
