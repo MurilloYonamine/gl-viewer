@@ -26,7 +26,7 @@ std::vector<Mesh> Model::LoadMeshes(std::string_view path)
 {
     Assimp::Importer importer;
 
-    const aiScene *scene = importer.ReadFile(std::string(path), aiProcess_Triangulate | aiProcess_GenSmoothNormals);
+    const aiScene *scene = importer.ReadFile(std::string(path), aiProcess_Triangulate | aiProcess_GenSmoothNormals | aiProcess_PreTransformVertices);
     std::vector<Mesh> meshes;
 
     if (scene == nullptr)
