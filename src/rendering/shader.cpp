@@ -24,13 +24,13 @@ Shader::Shader(const std::string &filepath)
     size_t vertexPosition = source.find("#shader vertex");
     size_t fragmentPosition = source.find("#shader fragment");
 
-    size_t vertexStart = vertexPosition + std::string("#shader vertex").size();
-    size_t fragmentStart = fragmentPosition + std::string("#shader fragment").size();
-
     if (vertexPosition == std::string::npos || fragmentPosition == std::string::npos || vertexPosition >= fragmentPosition)
     {
         throw std::runtime_error("Invalid shader file: " + filepath);
     }
+
+    size_t vertexStart = vertexPosition + std::string("#shader vertex").size();
+    size_t fragmentStart = fragmentPosition + std::string("#shader fragment").size();
 
     std::string vertexSource = source.substr(vertexStart, fragmentPosition - vertexStart);
     std::string fragmentSource = source.substr(fragmentStart);
