@@ -70,9 +70,16 @@ std::vector<Mesh> Model::LoadMeshes(std::string_view path)
                 vertex.texCoords = {0.0f, 0.0f};
             }
 
-            const aiVector3D &normal = mesh->mNormals[j];
-            vertex.normal = {normal.x, normal.y, normal.z};
-
+            if (mesh->HasNormals())
+            {
+                const aiVector3D &normal = mesh->mNormals[j];
+                vertex.normal = {normal.x, normal.y, normal.z};
+            }
+            else
+            {
+                vertex.normal = {0.0f, 0.0f, 0.0f};
+            }
+            
             modelVertices.push_back(vertex);
         }
 
