@@ -36,7 +36,7 @@ void Viewer::Update()
         {
             try
             {
-                m_Model = Model(*selection.model);
+                m_Model = std::make_unique<Model>(*selection.model);
             }
             catch (const std::exception &e)
             {
@@ -46,12 +46,10 @@ void Viewer::Update()
 
         if (selection.texture)
         {
-            m_Material.texture = nullptr;
-
             try
             {
-                m_Texture.emplace(*selection.texture);
-                m_Material.texture = &m_Texture.value();
+                m_Texture = std::make_unique<Texture>(*selection.texture);
+                m_Material.texture = m_Texture.get();
             }
             catch (const std::exception &e)
             {
@@ -61,12 +59,10 @@ void Viewer::Update()
 
         if (selection.specularMap)
         {
-            m_Material.specularMap = nullptr;
-
             try
             {
-                m_SpecularTexture.emplace(*selection.specularMap);
-                m_Material.specularMap = &m_SpecularTexture.value();
+                m_SpecularTexture = std::make_unique<Texture>(*selection.specularMap);
+                m_Material.specularMap = m_SpecularTexture.get();
             }
             catch (const std::exception &e)
             {

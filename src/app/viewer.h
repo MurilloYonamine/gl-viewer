@@ -2,6 +2,8 @@
 
 #pragma once
 
+#include <memory>
+
 #include "core/window.h"
 #include "ui/editor.h"
 
@@ -11,7 +13,6 @@
 #include "rendering/shader.h"
 #include "rendering/texture.h"
 #include "rendering/material.h"
-#include <optional>
 
 class Viewer
 {
@@ -26,9 +27,10 @@ class Viewer
         Camera m_Camera;
         Shader m_Shader;
         Material m_Material;
-        std::optional<Texture> m_Texture;
-        std::optional<Texture> m_SpecularTexture;
-        std::optional<Model> m_Model;
+
+        std::unique_ptr<Texture> m_Texture;
+        std::unique_ptr<Texture> m_SpecularTexture;
+        std::unique_ptr<Model> m_Model;
         
         LightingSettings m_Lighting;
         Transform m_Transform;
