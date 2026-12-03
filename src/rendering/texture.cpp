@@ -18,7 +18,15 @@ Texture::Texture(const std::string &filepath)
         throw std::runtime_error("Failed to open texture file: " + filepath);
     }
 
-    std::string channelName = (m_Channels == 4) ? "RGBA" : "RGB";
+    std::string channelName;
+    switch(m_Channels)
+    {
+        case 1: channelName = "RED"; break;
+        case 2: channelName = "RG"; break;
+        case 3: channelName = "RGB"; break;
+        case 4: channelName = "RGBA"; break;
+        default: channelName = "Unknown"; break;
+    }
 
     std::cout << "Name: " << filepath << '\n';
     std::cout << "Width: " << m_Width << '\n';
