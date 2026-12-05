@@ -11,6 +11,9 @@ class Window
 public:
     Window(int width = 800, int height = 600, std::string_view title = "OpenGL Window");
     ~Window();
+    Window(const Window&) = delete;
+    Window& operator=(const Window&) = delete;
+
     void Update() const;
     void SwapBuffers() const;
     void ProcessEvents() const;
