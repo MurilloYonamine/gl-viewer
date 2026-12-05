@@ -40,6 +40,14 @@ FetchContent_Declare(
     GIT_TAG v6.0.4
 )
 
+set(ASSIMP_BUILD_ALL_IMPORTERS_BY_DEFAULT OFF CACHE BOOL "" FORCE)
+set(ASSIMP_BUILD_ALL_EXPORTERS_BY_DEFAULT OFF CACHE BOOL "" FORCE)
+set(ASSIMP_BUILD_OBJ_IMPORTER ON CACHE BOOL "" FORCE)
+set(ASSIMP_BUILD_FBX_IMPORTER ON CACHE BOOL "" FORCE)
+set(ASSIMP_BUILD_GLTF_IMPORTER ON CACHE BOOL "" FORCE)
+set(ASSIMP_BUILD_NO_EXPORT ON CACHE BOOL "" FORCE)
+set(ASSIMP_BUILD_3DS_IMPORTER OFF CACHE BOOL "" FORCE)
+
 # ImGui
 FetchContent_Declare(
     imgui
@@ -89,17 +97,6 @@ target_link_libraries(imgui PUBLIC
 )
 
 target_link_libraries(ImGuiFileDialog PUBLIC imgui)
-
-# ============================== Assimp Optimization ==============================
-# Keep only OBJ, FBX and GLTF importers, disable everything else
-
-set(ASSIMP_BUILD_ALL_IMPORTERS_BY_DEFAULT OFF CACHE BOOL "" FORCE)
-set(ASSIMP_BUILD_ALL_EXPORTERS_BY_DEFAULT OFF CACHE BOOL "" FORCE)
-set(ASSIMP_BUILD_OBJ_IMPORTER ON CACHE BOOL "" FORCE)
-set(ASSIMP_BUILD_FBX_IMPORTER ON CACHE BOOL "" FORCE)
-set(ASSIMP_BUILD_GLTF_IMPORTER ON CACHE BOOL "" FORCE)
-set(ASSIMP_BUILD_NO_EXPORT ON CACHE BOOL "" FORCE)
-set(ASSIMP_BUILD_3DS_IMPORTER OFF CACHE BOOL "" FORCE)
 
 # ============================== Files ==============================
 
