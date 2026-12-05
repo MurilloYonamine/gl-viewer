@@ -21,7 +21,7 @@
 
 A 3D model viewer built with C++ and OpenGL, developed as a learning project to explore computer graphics, modern C++, and rendering techniques.
 
-<video src="media/preview-gl-viewer.mp4" autoplay muted loop playsinline></video>
+<img src="media/preview-gl-viewer.gif">
 
 ### Built With
 
