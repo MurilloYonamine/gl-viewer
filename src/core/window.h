@@ -20,6 +20,8 @@ public:
     GLFWwindow *GetNativeWindow() const { return m_Window; }
     float GetAspectRatio() const;
     float GetTime() const { return glfwGetTime(); }
+    bool IsMinimized() const;
+    void WaitEvents() const;
 
 private:
     GLFWwindow *m_Window;

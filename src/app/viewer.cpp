@@ -22,6 +22,13 @@ void Viewer::Update()
         // Window
         m_Window.ProcessEvents();
 
+        if (m_Window.IsMinimized())
+        {
+            m_Window.WaitEvents();
+            lastFrame = m_Window.GetTime();
+            continue;
+        }
+
         const double currentFrame = m_Window.GetTime();
         const float deltaTime = static_cast<float>(currentFrame - lastFrame);
         lastFrame = currentFrame;

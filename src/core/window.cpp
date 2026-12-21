@@ -60,6 +60,17 @@ float Window::GetAspectRatio() const
     return static_cast<float>(width) / height;
 }
 
+bool Window::IsMinimized() const
+{
+    bool isMinimized = glfwGetWindowAttrib(m_Window, GLFW_ICONIFIED);
+    return isMinimized;
+}
+
+void Window::WaitEvents() const
+{
+    glfwWaitEvents();
+}
+
 void Window::InitializeGLFW(int width, int height, std::string_view title)
 {
     /* Initialize the glfw */
@@ -106,6 +117,7 @@ void Window::InitializeGLFW(int width, int height, std::string_view title)
     }
 
     glfwMakeContextCurrent(m_Window);
+    glfwSwapInterval(1);
 }
 
 void Window::InitializeOpenGL()
