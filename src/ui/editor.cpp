@@ -10,10 +10,16 @@
 Editor::Editor(Window &window) : m_Window(window)
 {
     IMGUI_CHECKVERSION();
+    
     ImGui::CreateContext();
     ImGui::StyleColorsDark();
+    
     ImGui_ImplGlfw_InitForOpenGL(m_Window.GetNativeWindow(), true);
     ImGui_ImplOpenGL3_Init("#version 460");
+
+    ImGuiIO& io = ImGui::GetIO();
+    ImFont* font = io.Fonts->AddFontFromFileTTF("res/fonts/Syne-Regular.ttf", 16.0f);
+    io.FontDefault = font;
 }
 
 Editor::~Editor()

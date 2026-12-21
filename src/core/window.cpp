@@ -3,6 +3,7 @@
 #include "core/window.h"
 #include "rendering/gl_debug.h"
 #include <stdexcept>
+#include <stb_image.h>
 
 Window::Window(const int width, const int height, const std::string_view title)
 {
@@ -90,6 +91,29 @@ void Window::InitializeGLFW(int width, int height, std::string_view title)
         glfwTerminate();
         throw std::runtime_error("Failed to create GLFW window");
     }
+
+    int iconW, iconH, channels;
+
+    stbi_set_flip_vertically_on_load(false);
+
+    unsigned char *pixels = stbi_load("res/icons/logo.png", &iconW, &iconH, &channels, 4);
+    if (pixels)
+    {  
+        
+        GLFWimage icon;
+        icon.width = iconW;
+        icon.height = iconH;
+        icon.pixels = pixels;
+
+        glfwSetWindowIcon(m_Window, 1, &icon);
+        
+        stbi_image_free(pixels);
+    }
+    else
+    {
+        std::cerr << "Failed to load window icon: " << stbi_failure_reason() << std::endl;
+    }
+
     glfwMakeContextCurrent(m_Window);
 }
 
