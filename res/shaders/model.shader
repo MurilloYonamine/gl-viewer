@@ -45,7 +45,6 @@ uniform vec3 u_CameraPos;
 uniform Material u_Material;
 uniform float u_AmbientStrength;
 uniform float u_SpecularStrength;
-uniform float u_ShininessStrength;
 
 uniform sampler2D u_Texture;
 uniform bool u_HasTexture;
@@ -65,12 +64,14 @@ void main()
     
     // Specular intensity
     vec3 reflectDir = reflect(-lightDir, normal);
-    float spec = 0.0;
+    float spec = pow(
+        max(dot(viewDir, reflectDir), 0.0),
+        u_Material.shininess
+    );
 
-    if (diff > 0.0)
-    {
-        spec = u_SpecularStrength * pow(max(dot(viewDir, reflectDir), 0.0), u_Material.shininess);
-    }
+    spec *= u_SpecularStrength;
+    spec *= smoothstep(0.0, 0.15, diff);
+
     vec3 specularMask = vec3(1.0);
 
     if (u_HasSpecularMap)
@@ -83,7 +84,6 @@ void main()
     vec3 diffuse = diff * u_Material.diffuse;
     vec3 specular = spec * u_Material.specular * specularMask;
     
-    vec3 lightIntensity = ambient + diffuse + specular;
     vec4 textureColor = vec4(1.0);
 
     if (u_HasTexture)
