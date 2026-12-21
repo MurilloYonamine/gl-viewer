@@ -14,7 +14,6 @@ public:
     Window(const Window&) = delete;
     Window& operator=(const Window&) = delete;
 
-    void Update() const;
     void SwapBuffers() const;
     void ProcessEvents() const;
     bool IsOpen() const;

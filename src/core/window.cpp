@@ -29,15 +29,6 @@ Window::~Window()
     glfwTerminate();
 }
 
-void Window::Update() const
-{
-    /* Process input */
-    if (glfwGetKey(m_Window, GLFW_KEY_ESCAPE) == GLFW_PRESS)
-    {
-        glfwSetWindowShouldClose(m_Window, true);
-    }
-}
-
 /* Swap front and back buffers */
 void Window::SwapBuffers() const
 {

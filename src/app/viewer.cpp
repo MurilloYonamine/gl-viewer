@@ -21,7 +21,6 @@ void Viewer::Update()
     {
         // Window
         m_Window.ProcessEvents();
-        m_Window.Update();
 
         const double currentFrame = m_Window.GetTime();
         const float deltaTime = static_cast<float>(currentFrame - lastFrame);
