@@ -62,6 +62,7 @@ FileSelection Editor::OnGUI(Camera &camera, LightingSettings &lighting, Transfor
     ImGui::End();
 
     HandleFileDialogs(selection);
+    DrawErrorPopup();
 
     return selection;
 }
