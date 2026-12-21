@@ -46,6 +46,9 @@ FileSelection Editor::OnGUI(Camera &camera, LightingSettings &lighting, Transfor
 {
     FileSelection selection;
 
+    ImGui::SetNextWindowSize(ImVec2(380, 500), ImGuiCond_FirstUseEver);
+    ImGui::SetNextWindowSizeConstraints(ImVec2(350, 300), ImVec2(FLT_MAX, FLT_MAX));
+
     if (ImGui::Begin("GL Viewer"))
     {
         DrawModelSection();
