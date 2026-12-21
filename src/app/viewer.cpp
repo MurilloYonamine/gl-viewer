@@ -32,42 +32,28 @@ void Viewer::Update()
         m_Editor.BeginFrame();
         auto selection = m_Editor.OnGUI(m_Camera, m_Lighting, m_Transform, m_Material);
 
-        if (selection.model)
+        try
         {
-            try
+            if (selection.model)
             {
                 m_Model = std::make_unique<Model>(*selection.model);
             }
-            catch (const std::exception &e)
-            {
-                std::cerr << "Failed to load model: " << e.what() << '\n';
-            }
-        }
 
-        if (selection.texture)
-        {
-            try
+            if (selection.texture)
             {
                 m_Texture = std::make_unique<Texture>(*selection.texture);
                 m_Material.texture = m_Texture.get();
             }
-            catch (const std::exception &e)
-            {
-                std::cerr << "Failed to load texture: " << e.what() << '\n';
-            }
-        }
-
-        if (selection.specularMap)
-        {
-            try
+            
+            if (selection.specularMap)
             {
                 m_SpecularTexture = std::make_unique<Texture>(*selection.specularMap);
                 m_Material.specularMap = m_SpecularTexture.get();
             }
-            catch (const std::exception &e)
-            {
-                std::cerr << "Failed to load specular texture: " << e.what() << '\n';
-            }
+        }
+        catch (const std::exception &e)
+        {
+            m_Editor.ShowError(e.what());
         }
 
         RenderScene();

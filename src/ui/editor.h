@@ -27,6 +27,8 @@ class Editor
         void EndFrame();
         FileSelection OnGUI(Camera &camera, LightingSettings &lighting, Transform &transform, Material &material);
 
+        void ShowError(const std::string &message);
+
     private:
         Window &m_Window;
         std::array<char, 512> m_ModelPath{};
@@ -40,4 +42,8 @@ class Editor
         void DrawCameraSection(Camera &camera);
         void DrawLightingSection(LightingSettings &lighting);
         void DrawMaterialSection(Material &material);
+
+        void DrawErrorPopup();
+        std::string m_ErrorMessage;
+        bool m_ShowError = false;
 };

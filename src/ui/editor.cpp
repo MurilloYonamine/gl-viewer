@@ -66,6 +66,12 @@ FileSelection Editor::OnGUI(Camera &camera, LightingSettings &lighting, Transfor
     return selection;
 }
 
+void Editor::ShowError(const std::string & message)
+{
+    m_ErrorMessage = message;
+    m_ShowError = true;
+}
+
 void Editor::DrawModelSection()
 {
     if (!ImGui::CollapsingHeader("Model", ImGuiTreeNodeFlags_DefaultOpen))
@@ -208,4 +214,32 @@ void Editor::DrawMaterialSection(Material &material)
     ImGui::ColorEdit3("Diffuse", glm::value_ptr(material.diffuse), ImGuiColorEditFlags_Float);
     ImGui::ColorEdit3("Specular", glm::value_ptr(material.specular), ImGuiColorEditFlags_Float);
     ImGui::SliderFloat("Shininess", &material.shininess, 0.0f, 32.0f);
+}
+
+void Editor::DrawErrorPopup()
+{
+    if (m_ShowError)
+    {
+        ImGui::OpenPopup("Error");
+        m_ShowError = false;
+    }
+
+    if (ImGui::BeginPopupModal("Error", nullptr, ImGuiWindowFlags_AlwaysAutoResize))
+    {
+        ImGui::PushTextWrapPos(400.0f);
+        ImGui::TextUnformatted(m_ErrorMessage.c_str());
+        ImGui::PopTextWrapPos();
+
+        ImGui::Spacing();
+        ImGui::Separator();
+        ImGui::Spacing();
+
+        if (ImGui::Button("OK", ImVec2(120, 0)))
+        {
+            ImGui::CloseCurrentPopup();
+        }
+
+        ImGui::SetItemDefaultFocus();
+        ImGui::EndPopup();
+    }
 }

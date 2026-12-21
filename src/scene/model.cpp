@@ -31,7 +31,10 @@ std::vector<Mesh> Model::LoadMeshes(std::string_view path)
 
     if (scene == nullptr)
     {
-        throw std::runtime_error(importer.GetErrorString());
+        throw std::runtime_error(
+            "Failed to load model: " + std::string(path) +
+            "\n\n" + importer.GetErrorString()
+        );
     }
 
     meshes.reserve(scene->mNumMeshes);
